@@ -45,7 +45,7 @@ La issue guarda lo que el código no cuenta: decisiones y su motivo, evidencia e
 
 ## Decisión humana
 
-Una **decisión humana** es la que el proyecto reserva a una persona en `docs/agents/decisiones-humanas.md`. Si el documento no existe, lo son las reglas de negocio (precios, stock, impuestos, cómo se interpreta un dato del ERP o de un partner), los contratos con consumidores desplegados, los cambios irreversibles en datos, los permisos y el coste externo nuevo. Se pregunta siempre, aunque el código sugiera la respuesta, y en `## Decisiones` consta quién la tomó.
+Una **decisión humana** es la que el proyecto reserva a una persona en `docs/agents/decisiones-humanas.md`. Si el documento no existe, lo son las reglas de negocio (precios, stock, impuestos, cómo se interpreta un dato del ERP o de un partner), los contratos con consumidores desplegados, los cambios irreversibles en datos, los permisos y el coste externo nuevo. Se pregunta aunque el código sugiera la respuesta.
 
 ## Revisión de huecos
 
@@ -54,24 +54,18 @@ Antes de recomendar `ready-for-agent`, releer el borrador como el agente que lo 
 - ¿El Objetivo admite más de un blanco?
 - ¿Cada criterio de **Terminado cuando** se puede comprobar?
 - ¿Algún dato del cuerpo es una foto del código que caducará?
-- ¿Falta una decisión que cambie el resultado, el alcance o la validación?
-- ¿Alguna frase de Problema, Resultado, **Sin cambios**, **Terminado cuando** o **Fuera de alcance** no tiene fuente dicha, verificada o confirmada?
+- ¿Alguna pieza del qué no tiene fuente, o falta una decisión que cambie el resultado, el alcance o la validación?
 
-El cómo se resuelve con el código. Una pieza del qué sin fuente vuelve a la ronda de preguntas o pasa a `## Decisiones pendientes`.
+El cómo se resuelve con el código; el qué sin fuente pasa a `## Decisiones pendientes`.
 
 ## Cerrar pendientes
 
-Reutilizar decisiones ya tomadas; en issues existentes, leer body, comentarios y notas de triage antes de preguntar. Preguntar por el qué deducido y las decisiones humanas que cambien el resultado, el alcance o la posibilidad de validar; registrar lo resuelto y formular pendientes concretos, sin inventar respuestas para obtener el label.
+Reutilizar decisiones ya tomadas; en issues existentes, leer body, comentarios y notas de triage antes de preguntar. Registrar lo resuelto y formular pendientes concretos, sin inventar respuestas para obtener el label.
 
 En bugs, verificar el caso con evidencia existente o una reproducción de solo lectura dentro del alcance autorizado, y registrar si queda confirmado, no reproducido o sin datos. Un reporte suficiente deja lista la investigación sin acceso a producción; si ese acceso es indispensable para empezar, explicitar el bloqueo.
-
-Mantener separadas las propuestas y las decisiones confirmadas; una propuesta del agente no resuelve por sí sola un pendiente. Las elecciones de implementación que el agente pueda tomar con el código no se convierten en preguntas al usuario.
-
-Si el usuario prefiere registrar la issue antes de resolver las preguntas, conservar lo establecido y los pendientes visibles en el cuerpo, bajo el estado que corresponda.
-
 ## Actualizar una issue existente
 
-La especificación vigente vive en un solo sitio. Cuando el usuario cambia o resuelve una decisión, editar ese sitio: la sección afectada del cuerpo (Resultado, Decisiones, **Terminado cuando**, **Fuera de alcance**), retirar la pregunta resuelta y reevaluar el estado. La evidencia nueva de un reporte duplicado va en un comentario.
+La especificación vigente vive en un solo sitio. Cuando el usuario cambia o resuelve una decisión, editar ese sitio: la sección afectada del cuerpo, retirar la pregunta resuelta y reevaluar el estado. Al reclasificar, actualizar el tipo y sustituir el estado de triage que ya no corresponda, conservando los demás labels. La evidencia nueva de un reporte duplicado va en un comentario.
 
 Si el cuerpo no tiene `## Para implementar` y hay un comentario `## Agent Brief`, la especificación es el último de esos comentarios: editarlo y dejar el cuerpo como está. Si el repo documenta otra estructura o una firma para la especificación separada, seguirla en las issues nuevas.
 
