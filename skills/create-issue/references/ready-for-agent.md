@@ -15,7 +15,7 @@ Qué debe ocurrir tras el cambio, con los casos límite y errores del alcance.
 **Sin cambios:** comportamiento vecino que debe seguir igual.
 
 ## Decisiones
-- Decisión tomada, con su motivo.
+- Decisión tomada, con su motivo y su fuente (quién la tomó o dónde se verificó).
 
 ## Decisiones pendientes
 - Pregunta concreta, con el contexto para contestarla.
@@ -43,6 +43,10 @@ El **Objetivo** nombra el blanco exacto: ante un blanco ambiguo, un agente elige
 
 La issue guarda lo que el código no cuenta: decisiones y su motivo, evidencia externa fechada (producción, ERP, reportes), reproducción, dependencias y accesos que condicionan empezar o validar, y enlaces a guías existentes. Lo que el agente obtiene leyendo el código (rutas, números de línea, recuentos, estructura actual) lo calcula al implementar; en la issue se nombra el concepto o el símbolo. Los hallazgos adyacentes no amplían el alcance.
 
+## Decisión humana
+
+Una **decisión humana** es la que el proyecto reserva a una persona en `docs/agents/decisiones-humanas.md`. Si el documento no existe, lo son las reglas de negocio (precios, stock, impuestos, cómo se interpreta un dato del ERP o de un partner), los contratos con consumidores desplegados, los cambios irreversibles en datos, los permisos y el coste externo nuevo. Se pregunta siempre, aunque el código sugiera la respuesta, y en `## Decisiones` consta quién la tomó.
+
 ## Revisión de huecos
 
 Antes de recomendar `ready-for-agent`, releer el borrador como el agente que lo implementará sin la conversación:
@@ -51,12 +55,13 @@ Antes de recomendar `ready-for-agent`, releer el borrador como el agente que lo 
 - ¿Cada criterio de **Terminado cuando** se puede comprobar?
 - ¿Algún dato del cuerpo es una foto del código que caducará?
 - ¿Falta una decisión que cambie el resultado, el alcance o la validación?
+- ¿Alguna frase de Problema, Resultado, **Sin cambios**, **Terminado cuando** o **Fuera de alcance** no tiene fuente dicha, verificada o confirmada?
 
-Resolver con contexto y código lo que se pueda; lo que dependa del usuario pasa a `## Decisiones pendientes`.
+El cómo se resuelve con el código. Una pieza del qué sin fuente vuelve a la ronda de preguntas o pasa a `## Decisiones pendientes`.
 
 ## Cerrar pendientes
 
-Reutilizar decisiones ya tomadas; en issues existentes, leer body, comentarios y notas de triage antes de preguntar. Preguntar solo por lo que cambie el resultado, el alcance o la posibilidad de validar; registrar lo resuelto y formular pendientes concretos, sin inventar respuestas para obtener el label.
+Reutilizar decisiones ya tomadas; en issues existentes, leer body, comentarios y notas de triage antes de preguntar. Preguntar por el qué deducido y las decisiones humanas que cambien el resultado, el alcance o la posibilidad de validar; registrar lo resuelto y formular pendientes concretos, sin inventar respuestas para obtener el label.
 
 En bugs, verificar el caso con evidencia existente o una reproducción de solo lectura dentro del alcance autorizado, y registrar si queda confirmado, no reproducido o sin datos. Un reporte suficiente deja lista la investigación sin acceso a producción; si ese acceso es indispensable para empezar, explicitar el bloqueo.
 
@@ -72,7 +77,7 @@ Si el cuerpo no tiene `## Para implementar` y hay un comentario `## Agent Brief`
 
 ## Estado
 
-Aplicar `ready-for-agent` solo tras la revisión de huecos, sin decisiones que impidan empezar. Mapear a las convenciones locales y mantener un único estado de triage:
+Aplicar `ready-for-agent` solo tras la revisión de huecos, sin piezas del qué deducidas ni decisiones que impidan empezar. Mapear a las convenciones locales y mantener un único estado de triage:
 
 - `ready-for-agent`: especificación suficiente, ejecutable por un agente.
 - `needs-info`: falta un dato concreto del reportador.
