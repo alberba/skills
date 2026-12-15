@@ -78,4 +78,4 @@ Aplicar `ready-for-agent` solo tras la revisión de huecos, sin piezas del qué 
 - `needs-triage`: pendiente de evaluar la petición.
 - `ready-for-human`: requiere ejecución humana; explicar el motivo.
 
-Conservar las etiquetas locales de alcance o bloqueo con significado propio. `needs-discussion` es una decisión de alcance pendiente: resolverla antes de recomendar `ready-for-agent`. Declarar las dependencias que impidan empezar como bloqueos. Comentar una duplicada no cambia su estado: reevaluar la issue completa y cambiarlo solo dentro del alcance autorizado.
+Conservar las etiquetas locales de alcance o bloqueo con significado propio. `needs-discussion` es una decisión de alcance pendiente: resolverla antes de recomendar `ready-for-agent`. Declarar las dependencias que impidan empezar como bloqueos nativos; con uno abierto no es `ready-for-agent`. Comentar una duplicada no cambia su estado: reevaluar la issue completa y cambiarlo solo dentro del alcance autorizado.

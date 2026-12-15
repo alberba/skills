@@ -44,6 +44,8 @@ El título empieza por el verbo de lo que se hace (en los bugs, por el síntoma)
 
 Labels: la taxonomía documentada del repo, con sus nombres exactos y ejes obligatorios, y prioridad propuesta por convención e impacto. Crear un label ausente solo si la convención lo exige o el usuario lo autoriza; lo obligatorio que no se pueda poner queda pendiente. Si el cambio altera la apariencia de la interfaz, añadir `ui-change` (o su equivalente documentado; si no existe, crearlo), sea cual sea el tipo.
 
+Dependencias que impidan empezar: también nativas (`--blocked-by` al crear, `--add-blocked-by` al editar), según el tracker. Padre, PR, relacionada y bloqueo externo (ERP, persona) solo van en el cuerpo.
+
 Con imágenes o vídeo pegados o con rutas, seguir [Adjuntos](references/adjuntos.md). Solo ficheros existentes; grabar media nueva es otro flujo.
 
 Preparada = cada acción con destino, título y cuerpo o comentario, labels, adjuntos, estado recomendado, esfuerzo (si el repo lo define) y pendientes, tras la revisión de huecos de la referencia.
@@ -64,4 +66,4 @@ Si el repo define campos de esfuerzo, fijar los aprobados tras crear: los de pro
 
 Antes de reintentar un fallo, comprobar stdout y GitHub: la issue pudo crearse pese al error, sobre todo con adjuntos. Recuperar lo existente y completar lo pendiente; repetir la creación solo si no se publicó.
 
-Verificar en GitHub cuerpo, tipo, labels, esfuerzo (si aplica), referencias y adjuntos. En lote, reanudar solo lo pendiente. Cerrar con las URLs y los pendientes concretos, distinguiendo publicación verificada de verificación incompleta.
+Verificar en GitHub cuerpo, tipo, labels, esfuerzo (si aplica), referencias, adjuntos y que los bloqueantes nativos coinciden con los declarados en el cuerpo. En lote, reanudar solo lo pendiente. Cerrar con las URLs y los pendientes concretos, distinguiendo publicación verificada de verificación incompleta.
