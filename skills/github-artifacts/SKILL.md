@@ -6,8 +6,7 @@ description: Leer los artifacts de una issue de GitHub antes de implementarla, y
 # Artifacts de GitHub
 
 Un **artifact** es un documento con nombre (Markdown, HTML autocontenido o
-enlace) que vive junto a una issue o una PR, fuera de su cuerpo. No es un
-artifact de GitHub Actions.
+enlace) que vive junto a una issue o una PR, fuera de su cuerpo.
 
 ## Qué va en un artifact
 
@@ -55,21 +54,16 @@ Leídos = cada artifact de la lista está leído o descartado con su motivo.
 
 ## Publicar en una issue
 
-1. Lista los artifacts existentes. Si ya hay uno con ese nombre, es una
-   actualización: `gh issue artifact edit <N> <número> --body-file <fichero>`.
-2. Si no existe, créalo:
+Lista los artifacts existentes. Si ya hay uno con ese nombre, actualízalo con
+`gh issue artifact edit <N> <número> --body-file <fichero>`. Si no, créalo:
 
-   ```bash
-   gh issue artifact create <N> --repo ORG/REPO 'notas.md#Investigación'
-   gh issue artifact create <N> --repo ORG/REPO 'plan.md#Plan' --type plan
-   gh issue artifact create <N> --repo ORG/REPO prototipo.html --name 'Prototipo'
-   gh issue artifact create <N> --repo ORG/REPO <url> --name 'Runbook de staging'
-   ```
+```bash
+gh issue artifact create <N> --repo ORG/REPO 'notas.md#Investigación'
+gh issue artifact create <N> --repo ORG/REPO 'plan.md#Plan' --type plan
+```
 
-   Las imágenes que referencia un Markdown se suben con
-   `--attach '<ruta>#<alt>'` en el mismo comando.
-
-Los nombres no admiten paréntesis: `gh` los quita.
+Un `.html` se publica como HTML y una URL como enlace; el resto de opciones,
+en `gh issue artifact create --help`.
 
 ## Publicar en una PR
 
@@ -79,16 +73,14 @@ Requiere la extensión `gh pr-artifact`. Compruébala con
 de la PR y dilo.
 
 ```bash
-gh pr-artifact publish <url-de-la-PR> --name verification-report --body-file informe.md
 gh pr-artifact publish <url-de-la-PR> --name ui-walkthrough --body-file recorrido.md \
   --attach captures/antes.png --attach captures/despues.png
 gh pr-artifact publish <url-de-la-PR> informe.html
 ```
 
-Publicar con un `--name` existente actualiza ese artifact. Cada artifact queda
-asociado a un commit, por defecto el último de la PR: vuelve a publicarlo
-cuando un commit posterior cambie lo que el artifact demuestra, para que la
-evidencia corresponda al código que se revisa.
+Cada artifact queda asociado a un commit, por defecto el último de la PR:
+vuelve a publicarlo con el mismo `--name` cuando un commit posterior cambie lo
+que demuestra.
 
 Mientras la función esté en preview, quien revisa puede no ver la pestaña
 **Artifacts**: el cuerpo de la PR nombra cada artifact publicado y conserva la
@@ -98,13 +90,9 @@ evidencia mínima para aprobar sin abrirlo.
 
 Un artifact lo lee cualquiera con acceso al repo, y el HTML se ejecuta en su
 navegador. Publica solo datos de demostración y salidas con los tokens, las
-cabeceras de autenticación y los datos personales retirados. El HTML es
-autocontenido: estilos, scripts y datos dentro del propio fichero.
+cabeceras de autenticación y los datos personales retirados.
 
 ## Verificar
-
-Los comandos están en preview: ante un fallo de sintaxis, la referencia es
-`--help` del subcomando.
 
 Publicado = cada artifact aparece en `gh issue artifact list` o en la pestaña
 **Artifacts** de la PR con el nombre previsto, y la respuesta final da su URL.
