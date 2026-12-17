@@ -36,3 +36,16 @@ Lanzar este bucle autoriza sus commits sin preguntar. Siguen la convención del 
 ## Retro
 
 Si alguna review del bucle fue `CHANGES_REQUESTED` y el proyecto tiene la skill `retro`, lee y sigue su `SKILL.md` (en la carpeta hermana `../retro/`; solo se invoca a mano: léela, no la lances con la herramienta Skill). Céntrala en los puntos `obligatorio` de esas reviews: qué check, estándar de código o doc habría evitado que llegaran a la PR.
+
+Preséntala con el formato de `retro`, candidatos a mejora por gravedad, bajo su propio título. El estado de la PR va fuera, en otro mensaje o antes del título:
+
+```markdown
+## Retro de las correcciones de la review
+
+1. **Estándares de código: cómo se calcula el total.** La regla existía en el código pero no estaba escrita, y la pantalla nueva la calculó por su cuenta. Propuesta: añadirla a los estándares.
+2. **Comprobaciones automáticas: pedido con descuento.** Ningún test cubría ese caso. Propuesta: ya hecha, hay un test.
+
+¿Aplico la 1?
+```
+
+Cada candidato lleva su categoría de `retro`, qué faltaba y la propuesta. Lenguaje llano, para quien no ha visto la review ni el código, y sin emoticonos.
