@@ -42,7 +42,7 @@ Cada hallazgo se queda solo con evidencia (código o salida), regresión (no exi
 
 Una sola review: `gh api .../pulls/N/reviews --method POST --input payload.json` con `commit_id`, `event`, `body` y `comments` (`path`, `line`, `side: RIGHT`). Evento: `COMMENT` en PR propia o draft; si no, `REQUEST_CHANGES` con algún obligatorio y `APPROVE` sin ninguno. Limpia después el entorno que hayas levantado.
 
-**Comentario inline**: el único sitio donde se explica cada hallazgo, en tres frases como máximo:
+**Comentario inline**: el único sitio donde se explica cada hallazgo, con las tres piezas de la plantilla (qué pasa y cuándo, impacto, corrección) y nada más:
 
 ```
 ⚠️ Problema, obligatorio — <qué pasa y cuándo>. <impacto en producción>. <corrección concreta>.
