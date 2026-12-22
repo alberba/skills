@@ -7,6 +7,12 @@ set -euo pipefail
 pr=${1:?uso: review.sh <PR>}
 bot=${REVIEW_BOT:-isitech-bot}
 workflow=${REVIEW_WORKFLOW:-claude-review.yml}
+
+# gh añade a cada llamada sobre una PR una pista de varias lineas (`hint:` y su
+# sangria) sobre `gh event listen`. Se quita del stderr; los errores pasan.
+gh() {
+  command gh "$@" 2> >(awk '/^hint:/ { skip = 1; next } skip && /^ / { next } { skip = 0; print }' >&2)
+}
 repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 read -r branch draft < <(gh pr view "$pr" --json headRefName,isDraft -q '"\(.headRefName) \(.isDraft)"')
 
