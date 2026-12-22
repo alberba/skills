@@ -27,8 +27,15 @@ Issues con contexto, vídeos de producto y pruebas para seguir mejorándolos.
 | [**github-artifacts**](skills/github-artifacts/SKILL.md) | Leer los artifacts de una issue antes de implementarla y publicar el material de apoyo (investigación, plan, prototipo, informe de verificación, recorrido visual) como artifact de la issue o de la PR. | «Sube esta investigación como artifact de la issue 142.» |
 | [**review-pr**](skills/review-pr/SKILL.md) | Revisar una PR buscando defectos de producción y publicar una review breve, con el detalle en comentarios inline. | «Revisa la PR 123.» |
 | [**review-loop**](skills/review-loop/SKILL.md) | Pedir review a isitech-bot y corregir en bucle hasta su aprobación con el CI en verde, con retro si pidió cambios. | «Abre la PR y llévala hasta la aprobación del bot.» |
+| [**to-spec**](skills/to-spec/SKILL.md) | Convertir la conversación en una especificación con historias, decisiones, pruebas y criterios de terminado. | «/to-spec» |
+| [**to-tickets**](skills/to-tickets/SKILL.md) | Repartir un plan o una spec en issues verticales con sus bloqueos. | «/to-tickets 142» |
+| [**code-review**](skills/code-review/SKILL.md) | Revisar un diff local contra las normas del repo y su especificación. | «Revisa los cambios desde main.» |
+| [**tdd**](skills/tdd/SKILL.md) | Trabajar en ciclos rojo → verde con las normas de pruebas del repo. | «Hazlo con TDD.» |
+| [**diagnosing-bugs**](skills/diagnosing-bugs/SKILL.md) | Diagnosticar fallos cuya causa no se ve en una primera lectura. | «Diagnostica por qué falla la sync.» |
 | [**alberba-app**](skills/alberba-app/SKILL.md) | Empezar una app con las mismas reglas de siempre (pnpm o uv, Dependabot, Effect, Astro o TanStack según el proyecto, `DESIGN.md`, PWA y app Android con Flutter) o adoptarlas en un proyecto existente. | «Empieza una app nueva para llevar mis gastos.» |
 | [**chromecast-launcher**](skills/misc/chromecast-launcher/SKILL.md) | Limpiar un Chromecast con Google TV por ADB inalámbrico, instalar un launcher propio y hacer que Home lo abra. | «Pon un launcher propio en mi Chromecast.» |
+
+`to-spec`, `to-tickets`, `code-review`, `tdd` y `diagnosing-bugs` son versiones adaptadas de [mattpocock/skills](https://github.com/mattpocock/skills) (licencia MIT, en cada carpeta).
 
 Cada skill incluye sus instrucciones y, cuando hacen falta, referencias y scripts. `product-video` configura el acceso, la privacidad, la voz y la marca por proyecto.
 
@@ -82,7 +89,7 @@ Evalúa redacción, alcance, autorización, duplicadas, recuperación e instrucc
 </details>
 
 <details>
-<summary><strong>product-video · 15 escenarios y 12 pruebas del kit</strong></summary>
+<summary><strong>product-video · 15 escenarios y 16 pruebas del kit</strong></summary>
 
 Los escenarios cubren portabilidad, intro aprobada, voz, sincronía, continuidad, privacidad y móvil. Las pruebas del kit usan Chromium y FFmpeg reales, con datos sintéticos y una sustitución local del proveedor de voz.
 
@@ -108,13 +115,18 @@ Una sola ejecución sirve para detectar fallos; comparar modelos o versiones req
 ```text
 skills/
   alberba-app/        Reglas de arranque, plantillas y referencias para empezar o adoptar una app
+  code-review/        Revisión local en dos ejes: normas y especificación
   create-issue/       Instrucciones y referencias para crear issues
   create-release/     Versionado y notas para releases de GitHub
+  diagnosing-bugs/    Bucle de diagnóstico para fallos difíciles
   github-artifacts/   Qué va en un artifact de issue o PR y cómo leerlo y publicarlo
   pr/                 Cuerpo de PR, vistas y evidencia visual
   product-video/      Instrucciones, referencias y scripts de vídeo
   review-pr/          Instrucciones de revisión y publicación
   review-loop/        Bucle de review con el bot y script de espera
+  tdd/                Ciclo rojo → verde
+  to-spec/            De la conversación a la especificación
+  to-tickets/         De la especificación a issues con bloqueos
   misc/
     chromecast-launcher/  Limpieza, launcher y Home de un Chromecast con Google TV
 benchmarks/
