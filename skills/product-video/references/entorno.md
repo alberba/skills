@@ -43,18 +43,3 @@ su sesión con `setup`. Localiza los textos que cambian entre versiones
 Documenta en el docstring de `escenas.py` cómo restablecer el estado: carritos,
 impersonación y registros creados pueden sobrevivir entre tomas. Ejecuta esa
 preparación local antes de repetir una grabación completa.
-
-## Migrar un vídeo de nougrup-ecommerce
-
-El origen de este kit es `demo-video` de ese repo. Sus comandos de restauración,
-búsqueda y media se consultan en la documentación de nougrup-ecommerce. Sus
-workers pueden comunicarse con el ERP real: deben estar detenidos o aislados.
-
-Para reutilizar un vídeo existente hay que mover al proyecto su login y
-cambio staff/cliente, sus modos de tours y selectores de difuminado, y sus
-logos autorizados a `assets/marca/`. La antigua lista de rutas ERP bloqueadas
-no equivale a una lista de escrituras permitidas: permite solo las operaciones
-locales que necesita el recorrido, incluido el login. Configura voz y modelo
-explícitos. Renombra `closing_isitech` a `closing_logo(..., name="creator")`;
-`closing` admite `product="product", creator="creator"`. Los nuevos logos
-pueden usar esos nombres, sin que el kit incluya las marcas originales.

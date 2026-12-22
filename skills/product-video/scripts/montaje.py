@@ -590,7 +590,8 @@ def closing(
         f'<div id="{p}-by" style="position:absolute;inset-inline:0;inset-block-start:930px;{row}">'
         f'<div class="{p}-kicker" style="color:{MUTED};font-size:20px">DESARROLLADO POR</div>'
         f'<img src="{logo(creator)}" alt="" style="height:38px;width:auto;display:block" /></div>'
-        if creator else ""
+        if creator
+        else ""
     )
     body = f"""
 {window_still(p, sid, still_src)}
@@ -791,12 +792,14 @@ def main() -> None:
         )
         vs = t + lead(sid)
         v = VO[sid]
-        audio.append(
-            f'<audio id="vo{sid}" src="{v["path"]}" data-start="{vs:.2f}" '
-            f'data-duration="{v["duration_s"]:.2f}" data-track-index="2" '
-            f'data-volume="1"></audio>'
-        )
-        chunks = caption_chunks(v["words"], v["duration_s"])
+        muda = v["text"] is None
+        if not muda:
+            audio.append(
+                f'<audio id="vo{sid}" src="{v["path"]}" data-start="{vs:.2f}" '
+                f'data-duration="{v["duration_s"]:.2f}" data-track-index="2" '
+                f'data-volume="1"></audio>'
+            )
+        chunks = [] if muda else caption_chunks(v["words"], v["duration_s"])
         for k, (ct, cd, text) in enumerate(chunks):
             caps.append(
                 f'<div class="cap clip" id="cap{sid}-{k}" data-start="{vs + ct:.2f}" '
@@ -807,7 +810,7 @@ def main() -> None:
     (root / "index.html").write_text(index_html(scenes, audio, t))
     (root / "compositions/captions.html").write_text(captions_html(caps, t))
     (root / "assets/marcas.txt").write_text("\n".join(revision) + "\n")
-    print(f"{len(VO)} escenas, {t:.1f}s ({int(t // 60)}:{t % 60:04.1f})")
+    print(f"{len(PLAN)} escenas, {t:.1f}s ({int(t // 60)}:{t % 60:04.1f})")
     continuidad(order, designed)
 
 

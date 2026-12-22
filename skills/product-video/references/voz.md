@@ -27,15 +27,6 @@ convierte una voz latinoamericana en peninsular. Ante un rechazo de acceso,
 conserva el guion y pide resolver el permiso; cambiar la voz requiere una
 decisión del usuario.
 
-### Continuar los vídeos de origen
-
-La voz aprobada de `demo-video` era `Q7B7hOf48aY6RculD5H7`, con modelo
-`eleven_v4_turbo`, idioma `es` y velocidad `1`. Si el usuario pide continuar
-esos vídeos o usar la misma voz, conserva esa elección y comprueba el acceso
-con la API key configurada. Es una referencia de continuidad, no una voz
-predeterminada para cualquier cuenta o producto. La API key no forma parte
-de la skill.
-
 ## Generación y reutilización
 
 `voz.py` escribe `assets/vo/NN.raw.mp3`, `NN.mp3` y `vo.json` con palabras,
