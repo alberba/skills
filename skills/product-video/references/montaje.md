@@ -24,7 +24,7 @@ Cada función devuelve `(duración, html)`; consulta las firmas de
   `closing(..., product="product", creator="creator")` añade un crédito
   opcional. Los logos viven en `assets/marca/<nombre>.svg` o `.png` del
   proyecto; se prefiere SVG. Si no hay logo, diseña un cierre tipográfico.
-- `voiced(sid, extra)` da la duración; `wt(sid, palabra)` sincroniza un efecto
+- `voiced(sid, extra)` da la duración, también en escenas mudas; `wt(sid, palabra)` sincroniza un efecto
   con la voz. `window_html`, `window_still`, `web_scene` y `wrap` permiten
   escenas propias.
 

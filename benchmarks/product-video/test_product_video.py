@@ -121,6 +121,31 @@ class ProjectTests(unittest.TestCase):
         self.assertTrue((self.root / "compositions/frames/33.html").exists())
         self.assertIn("Organiza proyectos.", (self.root / "compositions/captions.html").read_text())
 
+    def test_silent_frames_mount_without_audio(self):
+        silent = "## Frame 5 — Muda\n- src: compositions/frames/05.html\n- duration: 4\n"
+        for name, text, voiced in (("mixed", frame(33) + silent, True), ("all silent", silent, False)):
+            with self.subTest(name):
+                self.plan(text)
+                vo = self.root / "assets/vo/vo.json"
+                vo.unlink(missing_ok=True)
+                if voiced:
+                    vo.write_text(json.dumps(self.audio()))
+                (self.root / "diseno.py").write_text(
+                    'import montaje as m\nESCENAS = {sid: (lambda sid: m.title(sid, "PROYECTOS", '
+                    '["Organiza"], "Comparte")) for sid in ("33", "05")}')
+                with patch.object(sys, "argv", ["montaje.py", str(self.root)]), contextlib.redirect_stdout(io.StringIO()):
+                    montaje.main()
+                html = (self.root / "index.html").read_text()
+                self.assertIn('id="h05"', html)
+                self.assertNotIn('id="vo05"', html)
+                self.assertEqual('id="vo33"' in html, voiced)
+
+    def test_rejects_frames_with_ambiguous_or_invalid_duration(self):
+        silent = "## Frame 5 — Muda\n- src: compositions/frames/05.html\n- duration: 4\n"
+        for text in (silent + '- voiceover: "x"\n', silent.replace("4", "0"), silent.replace("4", "nan")):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                self.plan(text)
+
     def test_rejects_stale_clip(self):
         self.plan(frame(33))
         montaje.ROOT, montaje.PLAN, montaje.VO = self.root, comun.escenas(self.root), self.audio()

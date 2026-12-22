@@ -1,12 +1,12 @@
 ---
 name: product-video
-description: Crear o editar demos y recorridos de aplicaciones web con grabación real, voz sincronizada y subtítulos, usando Playwright, FFmpeg e HyperFrames.
+description: Crear o editar demos y recorridos de aplicaciones web con grabación real, voz sincronizada opcional y subtítulos, usando Playwright, FFmpeg e HyperFrames.
 ---
 
 # Vídeos de producto
 
-Graba la aplicación real y monta un recorrido narrado con el kit de esta
-carpeta. `<SKILL_DIR>` es su ruta absoluta; `<proyecto>`, la carpeta del vídeo.
+Graba la aplicación real y monta un recorrido, narrado o mudo por escenas, con el
+kit de esta carpeta. `<SKILL_DIR>` es su ruta absoluta; `<proyecto>`, la carpeta del vídeo.
 
 Fuentes: `STORYBOARD.md` para texto, orden y tiempos; `escenas.py` para acceso
 y navegación; `diseno.py` para escenas diseñadas. Edita estas fuentes: el HTML
@@ -16,10 +16,10 @@ se regenera.
 
 Recupera el guion, medios, configuración y decisiones existentes. Completa
 solo lo que falte en `BRIEF.md`: público, alcance, idioma/acento, marca,
-destino, duración, privacidad e importes visibles. Pregunta por huecos que
+destino, duración, cantidad de voz, privacidad e importes visibles. Pregunta por huecos que
 cambien la entrega; con datos sintéticos y sin importes basta documentarlo.
 
-Usa `hyperframes` en flujo companion para preparar el proyecto. Si la skill
+Usa la skill `hyperframes` para preparar el proyecto. Si la skill
 falta, consulta el CLI instalado y crea `hyperframes.json`; si el render no
 está disponible, entrega las fuentes e indica ese límite.
 
@@ -35,6 +35,8 @@ lleva primero un bloque representativo hasta el preview con voz y foco antes
 de desarrollar los demás; conserva su alcance y trabaja los bloques pendientes.
 
 ## 3. Preparar la voz
+
+Si todas las escenas son mudas, pasa al paso 4.
 
 Lee [voz.md](references/voz.md) para configurar ElevenLabs y generar la
 locución por escena. Comprueba acento, pronunciación y ritmo con una muestra

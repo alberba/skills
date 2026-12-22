@@ -13,11 +13,18 @@
 - src: compositions/frames/04-proyectos.html
 - voiceover: "Abres Proyectos y ves lo que queda pendiente."
 - section: Proyectos
+
+## Frame 5 — Resultado
+- src: compositions/frames/05-resultado.html
+- duration: 4
 ```
 
 `section` y `lead` son opcionales. Los ids y `src` son únicos; el orden del
 documento manda. `src` está dentro de `compositions/frames/`, salida generada.
-Cada frame exige locución; adapta el montaje antes de introducir escenas mudas.
+Cada frame lleva `voiceover` o, si es mudo, `duration`: los segundos de contenido, a
+los que se suman `lead` y el aire final. Una escena muda no tiene palabras que
+esperar: marca el ritmo con `h.pause` y `h.move`, y el foco con `h.mark(nombre,
+elemento)`. Un vídeo sin ninguna voz no necesita `voz.py`.
 
 ## Contrato de escenas.py
 

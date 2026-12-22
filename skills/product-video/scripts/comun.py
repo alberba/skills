@@ -9,6 +9,8 @@ Un proyecto es una carpeta de HyperFrames (`videos/<proyecto>/`, con
     - section: Promociones      (opcional: texto de la barra de la ventana)
     - lead: 1.5                 (opcional: segundos antes de que hable la voz)
 
+Una escena muda lleva `duration: 4` (segundos de contenido) en vez de `voiceover`.
+
 El STORYBOARD es la única fuente del texto, del `lead` y de la sección: el
 grabador y el montaje leen lo mismo, así que la voz, el vídeo y la cámara
 cuadran sin copiar números entre archivos.
@@ -43,8 +45,21 @@ def proyecto(arg: str) -> Path:
     return root
 
 
+def duracion_muda(sid: str, voice: str | None, seconds: str | None) -> float | None:
+    """Segundos de una escena muda; None si la escena lleva voz."""
+    if (voice is None) == (seconds is None):
+        raise ValueError(f"{sid}: indica voiceover o, si es muda, duration")
+    if voice is not None:
+        if not voice.strip('" '):
+            raise ValueError(f"{sid}: voiceover vacío; para una muda usa duration")
+        return None
+    if not 0 < float(seconds) < math.inf:
+        raise ValueError(f"{sid}: duration debe ser finito y positivo")
+    return float(seconds)
+
+
 def escenas(root: Path) -> dict[str, dict]:
-    """{id: {title, src, voiceover, section, lead}} en el orden del STORYBOARD."""
+    """{id: {title, src, voiceover, duration, section, lead}}, en orden de guion."""
     text = (root / "STORYBOARD.md").read_text()
     out = {}
     for m in re.finditer(
@@ -60,14 +75,20 @@ def escenas(root: Path) -> dict[str, dict]:
             raise ValueError(f"Frame duplicado: {sid}")
         src = field("src")
         path = Path(src or "")
-        if (not src or path.is_absolute() or ".." in path.parts
-                or path.parts[:2] != ("compositions", "frames") or path.suffix != ".html"):
-            raise ValueError(f"{sid}: src debe estar dentro de compositions/frames/ y acabar en .html")
+        if (
+            not src
+            or path.is_absolute()
+            or ".." in path.parts
+            or path.parts[:2] != ("compositions", "frames")
+            or path.suffix != ".html"
+        ):
+            raise ValueError(
+                f"{sid}: src debe ser un .html dentro de compositions/frames/"
+            )
         if any(v["src"] == src for v in out.values()):
             raise ValueError(f"src duplicado: {src}")
         voice = field("voiceover")
-        if not voice or not voice.strip('" '):
-            raise ValueError(f"{sid}: este kit requiere voiceover en cada frame")
+        duration = duracion_muda(sid, voice, field("duration"))
         lead = float(field("lead") or LEAD)
         if not math.isfinite(lead) or lead < 0:
             raise ValueError(f"{sid}: lead debe ser finito y no negativo")
@@ -75,6 +96,7 @@ def escenas(root: Path) -> dict[str, dict]:
             "title": m.group(2).strip(),
             "src": field("src"),
             "voiceover": voice.strip('"') if voice else None,
+            "duration": duration,
             "section": field("section"),
             "lead": lead,
         }
@@ -86,7 +108,13 @@ def escenas(root: Path) -> dict[str, dict]:
 
 
 def locucion(root: Path) -> dict[str, dict]:
-    return json.loads((root / "assets" / "vo" / "vo.json").read_text())
+    """Tiempos de cada escena: los de `vo.json` y, en las mudas, su `duration`."""
+    path = root / "assets" / "vo" / "vo.json"
+    vo = json.loads(path.read_text()) if path.exists() else {}
+    for sid, scene in escenas(root).items():
+        if scene["duration"]:
+            vo[sid] = {"text": None, "duration_s": scene["duration"], "words": []}
+    return vo
 
 
 def firma_voz(vo: dict, lead: float) -> str:
@@ -94,9 +122,12 @@ def firma_voz(vo: dict, lead: float) -> str:
     `lead`. El grabador la guarda en el JSON de la toma y el montaje la compara:
     una toma grabada con otra voz (texto o velocidad) no se monta."""
     data = {
-        "words": vo.get("words", []), "lead": lead,
-        "provider": vo.get("provider"), "speed": vo.get("speed"),
-        "duration_s": vo.get("duration_s"), "text": vo.get("text"),
+        "words": vo.get("words", []),
+        "lead": lead,
+        "provider": vo.get("provider"),
+        "speed": vo.get("speed"),
+        "duration_s": vo.get("duration_s"),
+        "text": vo.get("text"),
     }
     return hashlib.sha1(json.dumps(data).encode()).hexdigest()[:10]
 
