@@ -49,14 +49,14 @@ Write one HTML file, in the user's language, to the temp directory as `architect
 For each candidate, strongest first:
 
 - a title that names the deepening, and its strength: `Strong`, `Worth exploring` or `Speculative`
-- **before and after diagrams**, side by side, drawn from the real modules and calls. They carry the argument: if one needs a paragraph to be understood, redraw it. Choose the form that shows the problem: a call graph, the layers a call crosses, or interface size against implementation size
+- **before and after diagrams**, side by side, drawn from the real modules and calls. They carry the argument: if one needs a paragraph to be understood, redraw it. Use Mermaid for graphs, flows and sequences. Use simple HTML and CSS, or inline SVG, for what Mermaid cannot express, such as the layers a call crosses or interface size against implementation size
 - the problem and the proposed change, one or two sentences each
 - the evidence: files, call sites and the change it would have made smaller
 - what it costs or risks, and which tests it replaces
 
 Finish with the candidate you would do first and why.
 
-Use inline CSS and inline SVG, so the file works offline. It must read well on a phone and in light and dark mode. Look at the rendered page before handing it over if you have a browser.
+Load Mermaid from a CDN (`https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs`) with the theme that matches the reader's colour scheme, and keep all other CSS inline. The page must read well on a phone and in light and dark mode. Look at the rendered page before handing it over if you have a browser.
 
 Leave out candidates an ADR already rules out. If the friction justifies reopening the ADR, include the candidate and say which ADR it contradicts and why.
 
