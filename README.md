@@ -33,10 +33,11 @@ Issues con contexto, vídeos de producto y pruebas para seguir mejorándolos.
 | [**implement**](skills/implement/SKILL.md) | Implementar una issue o spec con las normas de pruebas del repo y revisarla al final. | «/implement 142» |
 | [**implement-spec**](skills/implement-spec/SKILL.md) | Implementar una spec con sus tickets en paralelo, en una rama de integración. | «/implement-spec 142» |
 | [**diagnosing-bugs**](skills/diagnosing-bugs/SKILL.md) | Diagnosticar fallos cuya causa no se ve en una primera lectura. | «Diagnostica por qué falla la sync.» |
+| [**improve-codebase-architecture**](skills/improve-codebase-architecture/SKILL.md) | Buscar módulos que convenga hacer más profundos, presentarlos en un informe HTML y diseñar el elegido. | «/improve-codebase-architecture» |
 | [**alberba-app**](skills/alberba-app/SKILL.md) | Empezar una app con las mismas reglas de siempre (pnpm o uv, Dependabot, Effect, Astro o TanStack según el proyecto, `DESIGN.md`, PWA y app Android con Flutter) o adoptarlas en un proyecto existente. | «Empieza una app nueva para llevar mis gastos.» |
 | [**chromecast-launcher**](skills/misc/chromecast-launcher/SKILL.md) | Limpiar un Chromecast con Google TV por ADB inalámbrico, instalar un launcher propio y hacer que Home lo abra. | «Pon un launcher propio en mi Chromecast.» |
 
-`to-spec`, `to-tickets`, `implement`, `implement-spec`, `code-review` y `diagnosing-bugs` son versiones adaptadas de [mattpocock/skills](https://github.com/mattpocock/skills) (licencia MIT, en cada carpeta).
+`to-spec`, `to-tickets`, `implement`, `implement-spec`, `code-review`, `diagnosing-bugs` e `improve-codebase-architecture` son versiones adaptadas de [mattpocock/skills](https://github.com/mattpocock/skills) (licencia MIT, en cada carpeta).
 
 Cada skill incluye sus instrucciones y, cuando hacen falta, referencias y scripts. `product-video` configura el acceso, la privacidad, la voz y la marca por proyecto.
 
@@ -129,6 +130,7 @@ skills/
   to-tickets/         De la especificación a issues con bloqueos
   implement/          De la issue al código revisado
   implement-spec/     De la spec y sus tickets a una rama de integración
+  improve-codebase-architecture/  Del código a un diseño de módulos más profundos
   misc/
     chromecast-launcher/  Limpieza, launcher y Home de un Chromecast con Google TV
 benchmarks/
